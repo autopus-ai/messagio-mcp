@@ -1,0 +1,2012 @@
+[
+  {
+    "id": "event",
+    "title": "이벤트 응모",
+    "summary": "이름·휴대폰과 문자 혜택 수신 동의",
+    "category": "마케팅",
+    "form": {
+      "name": "이벤트 응모",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [
+        {
+          "key": "sms_ads",
+          "purpose": "marketing",
+          "text": "광고성 정보(혜택·이벤트) 문자 수신에 동의합니다.",
+          "required": false
+        }
+      ],
+      "style": {
+        "accent": "#f2675a",
+        "accent_text": "#ffffff",
+        "radius": 16
+      }
+    },
+    "form_without_email": {
+      "name": "이벤트 응모",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [
+        {
+          "key": "sms_ads",
+          "purpose": "marketing",
+          "text": "광고성 정보(혜택·이벤트) 문자 수신에 동의합니다.",
+          "required": false
+        }
+      ],
+      "style": {
+        "accent": "#f2675a",
+        "accent_text": "#ffffff",
+        "radius": 16
+      }
+    }
+  },
+  {
+    "id": "consult",
+    "title": "상담 신청",
+    "summary": "이름·휴대폰·문의 내용과 개인정보 동의",
+    "category": "영업",
+    "form": {
+      "name": "상담 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        },
+        {
+          "key": "topic",
+          "label": "상담 분야",
+          "type": "select",
+          "required": false,
+          "maps_to": "none",
+          "options": [
+            "구매 문의",
+            "배송",
+            "기타"
+          ]
+        },
+        {
+          "key": "message",
+          "label": "문의 내용",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [
+        {
+          "key": "privacy",
+          "purpose": "privacy",
+          "text": "이름과 연락처를 문의 답변을 위해 수집하고, 답변 후 1년 동안 보관합니다.",
+          "required": true
+        }
+      ],
+      "style": {
+        "accent": "#1f3a93",
+        "accent_text": "#ffffff",
+        "radius": 6
+      }
+    },
+    "form_without_email": {
+      "name": "상담 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        },
+        {
+          "key": "topic",
+          "label": "상담 분야",
+          "type": "select",
+          "required": false,
+          "maps_to": "none",
+          "options": [
+            "구매 문의",
+            "배송",
+            "기타"
+          ]
+        },
+        {
+          "key": "message",
+          "label": "문의 내용",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [
+        {
+          "key": "privacy",
+          "purpose": "privacy",
+          "text": "이름과 연락처를 문의 답변을 위해 수집하고, 답변 후 1년 동안 보관합니다.",
+          "required": true
+        }
+      ],
+      "style": {
+        "accent": "#1f3a93",
+        "accent_text": "#ffffff",
+        "radius": 6
+      }
+    }
+  },
+  {
+    "id": "newsletter",
+    "title": "뉴스레터 구독",
+    "summary": "이메일과 이메일 수신 동의",
+    "category": "마케팅",
+    "form": {
+      "name": "뉴스레터 구독",
+      "fields": [
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [
+        {
+          "key": "email_ads",
+          "purpose": "email_marketing",
+          "text": "광고성 정보(혜택·이벤트) 이메일 수신에 동의합니다.",
+          "required": true
+        }
+      ],
+      "style": {
+        "accent": "#25ba76",
+        "accent_text": "#ffffff",
+        "radius": 24,
+        "button": "outline"
+      }
+    }
+  },
+  {
+    "id": "business",
+    "title": "도입 상담",
+    "summary": "회사명 · 직원 수 · 해결하고 싶은 문제 · 이메일",
+    "category": "영업",
+    "form": {
+      "name": "도입 상담",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "size",
+          "label": "직원 수",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "1~10명",
+            "11~50명",
+            "51명 이상"
+          ]
+        },
+        {
+          "key": "goal",
+          "label": "해결하고 싶은 문제",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#1d4ed8",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "도입 상담",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "size",
+          "label": "직원 수",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "1~10명",
+            "11~50명",
+            "51명 이상"
+          ]
+        },
+        {
+          "key": "goal",
+          "label": "해결하고 싶은 문제",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#1d4ed8",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "quote",
+    "title": "견적 요청",
+    "summary": "회사명 · 서비스명 · 월 예상 사용량 · 추가 요청 사항 · 이메일",
+    "category": "영업",
+    "form": {
+      "name": "견적 요청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "service",
+          "label": "서비스명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "volume",
+          "label": "월 예상 사용량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "details",
+          "label": "추가 요청 사항",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#1e4080",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "견적 요청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "service",
+          "label": "서비스명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "volume",
+          "label": "월 예상 사용량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "details",
+          "label": "추가 요청 사항",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#1e4080",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "demo",
+    "title": "데모 신청",
+    "summary": "회사명 · 희망일 · 희망 시간대 · 사전 질문 · 이메일",
+    "category": "영업",
+    "form": {
+      "name": "데모 신청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "date",
+          "label": "희망일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "time",
+          "label": "희망 시간대",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "오전",
+            "오후"
+          ]
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6452ac",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "데모 신청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "date",
+          "label": "희망일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "time",
+          "label": "희망 시간대",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "오전",
+            "오후"
+          ]
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6452ac",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "partner",
+    "title": "파트너 신청",
+    "summary": "회사명 · 홈페이지 · 제휴 분야 · 이메일",
+    "category": "영업",
+    "form": {
+      "name": "파트너 신청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "site",
+          "label": "홈페이지",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "type",
+          "label": "제휴 분야",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "판매",
+            "기술 연동",
+            "공동 마케팅",
+            "기타"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#006955",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "파트너 신청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "site",
+          "label": "홈페이지",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "type",
+          "label": "제휴 분야",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "판매",
+            "기술 연동",
+            "공동 마케팅",
+            "기타"
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#006955",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "presale",
+    "title": "사전 예약",
+    "summary": "상품명 · 신청 수량 · 수령 방법 · 이메일",
+    "category": "마케팅",
+    "form": {
+      "name": "사전 예약",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "quantity",
+          "label": "신청 수량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "pickup",
+          "label": "수령 방법",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "택배",
+            "매장 방문"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#9a3412",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "사전 예약",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "quantity",
+          "label": "신청 수량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "pickup",
+          "label": "수령 방법",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "택배",
+            "매장 방문"
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#9a3412",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "trial",
+    "title": "제품 체험단",
+    "summary": "이름 · 리뷰 채널 · 신청 이유 · 이메일",
+    "category": "마케팅",
+    "form": {
+      "name": "제품 체험단",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "channel",
+          "label": "리뷰 채널",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "reason",
+          "label": "신청 이유",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#aa3265",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "제품 체험단",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "channel",
+          "label": "리뷰 채널",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "reason",
+          "label": "신청 이유",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#aa3265",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "guide",
+    "title": "자료 요청",
+    "summary": "회사명 · 필요한 자료 · 이메일",
+    "category": "마케팅",
+    "form": {
+      "name": "자료 요청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "resource",
+          "label": "필요한 자료",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "제품 소개서",
+            "도입 사례집",
+            "이용 가이드"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#563799",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "자료 요청",
+      "fields": [
+        {
+          "key": "company",
+          "label": "회사명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "resource",
+          "label": "필요한 자료",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "제품 소개서",
+            "도입 사례집",
+            "이용 가이드"
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#563799",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "support",
+    "title": "고객 문의",
+    "summary": "문의 유형 · 문의 내용 · 이메일",
+    "category": "고객 지원",
+    "form": {
+      "name": "고객 문의",
+      "fields": [
+        {
+          "key": "topic",
+          "label": "문의 유형",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "계정",
+            "결제",
+            "사용 방법",
+            "기타"
+          ]
+        },
+        {
+          "key": "message",
+          "label": "문의 내용",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#07618a",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "고객 문의",
+      "fields": [
+        {
+          "key": "topic",
+          "label": "문의 유형",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "계정",
+            "결제",
+            "사용 방법",
+            "기타"
+          ]
+        },
+        {
+          "key": "message",
+          "label": "문의 내용",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#07618a",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "issue",
+    "title": "불편 접수",
+    "summary": "발생일 · 불편했던 점 · 주문 번호 · 이메일",
+    "category": "고객 지원",
+    "form": {
+      "name": "불편 접수",
+      "fields": [
+        {
+          "key": "when",
+          "label": "발생일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "situation",
+          "label": "불편했던 점",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "order",
+          "label": "주문 번호",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#8c3b2e",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "불편 접수",
+      "fields": [
+        {
+          "key": "when",
+          "label": "발생일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "situation",
+          "label": "불편했던 점",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "order",
+          "label": "주문 번호",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#8c3b2e",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "satisfaction",
+    "title": "만족도 조사",
+    "summary": "만족도 · 평가 이유",
+    "category": "고객 지원",
+    "form": {
+      "name": "만족도 조사",
+      "fields": [
+        {
+          "key": "rating",
+          "label": "만족도",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "매우 만족",
+            "만족",
+            "보통",
+            "불만족",
+            "매우 불만족"
+          ]
+        },
+        {
+          "key": "reason",
+          "label": "평가 이유",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#14634c",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "만족도 조사",
+      "fields": [
+        {
+          "key": "rating",
+          "label": "만족도",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "매우 만족",
+            "만족",
+            "보통",
+            "불만족",
+            "매우 불만족"
+          ]
+        },
+        {
+          "key": "reason",
+          "label": "평가 이유",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#14634c",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "request",
+    "title": "기능 제안",
+    "summary": "필요한 기능 · 사용할 상황",
+    "category": "고객 지원",
+    "form": {
+      "name": "기능 제안",
+      "fields": [
+        {
+          "key": "feature",
+          "label": "필요한 기능",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "scenario",
+          "label": "사용할 상황",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6848b1",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "기능 제안",
+      "fields": [
+        {
+          "key": "feature",
+          "label": "필요한 기능",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "scenario",
+          "label": "사용할 상황",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6848b1",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "restock",
+    "title": "재입고 알림 신청",
+    "summary": "상품명 · 색상 또는 옵션 · 이메일",
+    "category": "커머스",
+    "form": {
+      "name": "재입고 알림 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "option",
+          "label": "색상 또는 옵션",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#9e3361",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "재입고 알림 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "option",
+          "label": "색상 또는 옵션",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#9e3361",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "group",
+    "title": "공동구매 신청",
+    "summary": "상품명 · 신청 수량 · 옵션 · 이메일",
+    "category": "커머스",
+    "form": {
+      "name": "공동구매 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "quantity",
+          "label": "신청 수량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "option",
+          "label": "옵션",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#4743a8",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "공동구매 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "quantity",
+          "label": "신청 수량",
+          "type": "number",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "option",
+          "label": "옵션",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#4743a8",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "sample",
+    "title": "샘플 신청",
+    "summary": "상품명 · 신청 목적 · 추가 요청 사항 · 이메일",
+    "category": "커머스",
+    "form": {
+      "name": "샘플 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "use",
+          "label": "신청 목적",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "개인 체험",
+            "납품 검토",
+            "매장 전시"
+          ]
+        },
+        {
+          "key": "details",
+          "label": "추가 요청 사항",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6e4f21",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "샘플 신청",
+      "fields": [
+        {
+          "key": "product",
+          "label": "상품명",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "use",
+          "label": "신청 목적",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "개인 체험",
+            "납품 검토",
+            "매장 전시"
+          ]
+        },
+        {
+          "key": "details",
+          "label": "추가 요청 사항",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#6e4f21",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "seminar",
+    "title": "세미나 신청",
+    "summary": "이름 · 참석 세션 · 사전 질문 · 이메일",
+    "category": "행사",
+    "form": {
+      "name": "세미나 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "session",
+          "label": "참석 세션",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "오전",
+            "오후",
+            "종일"
+          ]
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#155488",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "세미나 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "session",
+          "label": "참석 세션",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "오전",
+            "오후",
+            "종일"
+          ]
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#155488",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "webinar",
+    "title": "웨비나 등록",
+    "summary": "이름 · 담당 업무 · 사전 질문 · 이메일",
+    "category": "행사",
+    "form": {
+      "name": "웨비나 등록",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "role",
+          "label": "담당 업무",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#5f3bbb",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "웨비나 등록",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "role",
+          "label": "담당 업무",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "question",
+          "label": "사전 질문",
+          "type": "text",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#5f3bbb",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "rsvp",
+    "title": "참석 확인",
+    "summary": "이름 · 참석 여부 · 동반 인원 · 이메일",
+    "category": "행사",
+    "form": {
+      "name": "참석 확인",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "attendance",
+          "label": "참석 여부",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "참석",
+            "불참",
+            "미정"
+          ]
+        },
+        {
+          "key": "guests",
+          "label": "동반 인원",
+          "type": "number",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#80533b",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "참석 확인",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "attendance",
+          "label": "참석 여부",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "참석",
+            "불참",
+            "미정"
+          ]
+        },
+        {
+          "key": "guests",
+          "label": "동반 인원",
+          "type": "number",
+          "required": false,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#80533b",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "workshop",
+    "title": "워크숍 신청",
+    "summary": "이름 · 희망일 · 경험 수준 · 이메일",
+    "category": "행사",
+    "form": {
+      "name": "워크숍 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "date",
+          "label": "희망일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "level",
+          "label": "경험 수준",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "입문",
+            "기초",
+            "심화"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#12535b",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "워크숍 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "date",
+          "label": "희망일",
+          "type": "date",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "level",
+          "label": "경험 수준",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "입문",
+            "기초",
+            "심화"
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#12535b",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "waitlist",
+    "title": "대기자 모집",
+    "summary": "이름 · 참여하고 싶은 프로그램 · 이메일",
+    "category": "커뮤니티",
+    "form": {
+      "name": "대기자 모집",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "interest",
+          "label": "참여하고 싶은 프로그램",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#304ba5",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "대기자 모집",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "interest",
+          "label": "참여하고 싶은 프로그램",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#304ba5",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "beta",
+    "title": "베타테스터 모집",
+    "summary": "사용 환경 · 테스트하고 싶은 기능 · 이메일",
+    "category": "커뮤니티",
+    "form": {
+      "name": "베타테스터 모집",
+      "fields": [
+        {
+          "key": "device",
+          "label": "사용 환경",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "iOS",
+            "Android",
+            "웹"
+          ]
+        },
+        {
+          "key": "purpose",
+          "label": "테스트하고 싶은 기능",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#734297",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "베타테스터 모집",
+      "fields": [
+        {
+          "key": "device",
+          "label": "사용 환경",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "iOS",
+            "Android",
+            "웹"
+          ]
+        },
+        {
+          "key": "purpose",
+          "label": "테스트하고 싶은 기능",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#734297",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  },
+  {
+    "id": "study",
+    "title": "스터디 참여 신청",
+    "summary": "이름 · 관심 주제 · 참여 가능 시간 · 이메일",
+    "category": "커뮤니티",
+    "form": {
+      "name": "스터디 참여 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "subject",
+          "label": "관심 주제",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "schedule",
+          "label": "참여 가능 시간",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "평일 저녁",
+            "주말 오전",
+            "주말 오후"
+          ]
+        },
+        {
+          "key": "email",
+          "label": "이메일",
+          "type": "email",
+          "required": true,
+          "maps_to": "email"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#305e26",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    },
+    "form_without_email": {
+      "name": "스터디 참여 신청",
+      "fields": [
+        {
+          "key": "name",
+          "label": "이름",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "subject",
+          "label": "관심 주제",
+          "type": "text",
+          "required": true,
+          "maps_to": "none"
+        },
+        {
+          "key": "schedule",
+          "label": "참여 가능 시간",
+          "type": "select",
+          "required": true,
+          "maps_to": "none",
+          "options": [
+            "평일 저녁",
+            "주말 오전",
+            "주말 오후"
+          ]
+        },
+        {
+          "key": "phone",
+          "label": "휴대폰 번호",
+          "type": "phone",
+          "required": true,
+          "maps_to": "phone"
+        }
+      ],
+      "consents": [],
+      "style": {
+        "accent": "#305e26",
+        "accent_text": "#ffffff",
+        "radius": 10
+      }
+    }
+  }
+]

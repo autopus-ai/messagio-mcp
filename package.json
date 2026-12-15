@@ -1,0 +1,48 @@
+{
+  "name": "@messagio/mcp",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Opt-in local stdio adapter (메시지오/Messagio MCP) for bounded customer SDK operations",
+  "bin": {
+    "messagio-mcp": "dist/stdio.js",
+    "msgmcp-local": "dist/stdio.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "EDITOR-GUIDE.ko.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "@messagio/sdk": "^0.1.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0",
+  "author": "주식회사 메시지오 (Messagio Inc.) <support@messag.io>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/autopus-ai/messagio-mcp.git"
+  },
+  "homepage": "https://messag.io",
+  "bugs": {
+    "url": "https://github.com/autopus-ai/messagio-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

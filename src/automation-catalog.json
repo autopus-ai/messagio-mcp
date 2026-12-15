@@ -1,0 +1,705 @@
+[
+  {
+    "id": "welcome",
+    "title": "가입 환영 메일",
+    "category": "가입·온보딩",
+    "summary": "가입 직후 계정 안내를 보내고 하루 뒤 사용법을 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "signup_completed"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "wait",
+          "wait": {
+            "duration_seconds": 86400
+          },
+          "next": "step_3"
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "setup",
+    "title": "첫 설정 도움말",
+    "category": "가입·온보딩",
+    "summary": "가입 후 48시간 안에 설정하지 않은 고객에게만 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "signup_completed"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait_event",
+          "wait_event": {
+            "event_name": "setup_completed",
+            "timeout_seconds": 172800,
+            "on_event": "step_2",
+            "on_timeout": "step_3"
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "stop"
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "trial",
+    "title": "체험 종료 알림",
+    "category": "가입·온보딩",
+    "summary": "체험 종료일 3일 전에 이용 기간을 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "date_attribute",
+        "date_attribute": {
+          "key": "trial_ends_at",
+          "offset_days": -3,
+          "at": "10:00",
+          "recurrence": "once"
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verify",
+    "title": "인증 미완료 안내",
+    "category": "가입·온보딩",
+    "summary": "가입 후 1시간 동안 인증을 완료하지 않으면 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "signup_completed"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait_event",
+          "wait_event": {
+            "event_name": "identity_verified",
+            "timeout_seconds": 3600,
+            "on_event": "step_2",
+            "on_timeout": "step_3"
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "stop"
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "cart",
+    "title": "장바구니 이탈 안내",
+    "category": "구매·배송",
+    "summary": "24시간 안에 구매하지 않은 고객에게 광고 메일을 준비해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "cart_abandoned"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait_event",
+          "wait_event": {
+            "event_name": "order_completed",
+            "timeout_seconds": 86400,
+            "on_event": "step_2",
+            "on_timeout": "step_3"
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "stop"
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "paid",
+    "title": "결제 완료 안내",
+    "category": "구매·배송",
+    "summary": "결제가 완료되면 주문 안내 메일을 보내고 주문 시스템에 알려요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "order.paid"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "webhook",
+          "webhook": {
+            "endpoint_id": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "shipping",
+    "title": "배송 시작 푸시",
+    "category": "구매·배송",
+    "summary": "상품 발송이 확인되면 앱으로 배송 시작을 알려요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "order.shipped"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "PUSH",
+            "sender_id": "",
+            "recipient": "profile_devices",
+            "classification": "TRANSACTIONAL",
+            "title": "",
+            "body": "",
+            "push": {
+              "night_policy": "defer"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "delivery",
+    "title": "배송 후 사용 안내",
+    "category": "구매·배송",
+    "summary": "배송 완료 하루 뒤 상품 사용법을 메일로 알려요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "order.delivered"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait",
+          "wait": {
+            "duration_seconds": 86400
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "cancel",
+    "title": "취소 처리 안내",
+    "category": "구매·배송",
+    "summary": "주문이 취소되면 담당 시스템에 알리고 고객에게 메일을 보내요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "order.cancelled"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "webhook",
+          "webhook": {
+            "endpoint_id": ""
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "reservation",
+    "title": "예약 전날 안내",
+    "category": "예약·상담",
+    "summary": "예약 하루 전 오전 10시에 방문 일정을 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "date_attribute",
+        "date_attribute": {
+          "key": "reservation_date",
+          "offset_days": -1,
+          "at": "10:00",
+          "recurrence": "once"
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "ticket",
+    "title": "상담 접수 분류",
+    "category": "예약·상담",
+    "summary": "상담 요청에 태그를 붙이고 담당 시스템에 전달해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "support_requested"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "update_profile",
+          "update_profile": {},
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "webhook",
+          "webhook": {
+            "endpoint_id": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "resolved",
+    "title": "상담 종료 후속 안내",
+    "category": "예약·상담",
+    "summary": "상담이 끝나고 두 시간 뒤 처리 내역을 정리해 보내요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "support_resolved"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait",
+          "wait": {
+            "duration_seconds": 7200
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "booking",
+    "title": "예약 확정 안내",
+    "category": "예약·상담",
+    "summary": "예약이 확정되면 앱 푸시와 이메일로 일정을 알려요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "reservation_confirmed"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "PUSH",
+            "sender_id": "",
+            "recipient": "profile_devices",
+            "classification": "TRANSACTIONAL",
+            "title": "",
+            "body": "",
+            "push": {
+              "night_policy": "defer"
+            }
+          },
+          "next": "step_2"
+        },
+        {
+          "id": "step_2",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "birthday",
+    "title": "생일 혜택",
+    "category": "관계 유지",
+    "summary": "매년 생일 사흘 전 혜택 메일을 준비해요.",
+    "definition": {
+      "trigger": {
+        "kind": "date_attribute",
+        "date_attribute": {
+          "key": "birthday",
+          "offset_days": -3,
+          "at": "10:00",
+          "recurrence": "annual"
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "renew",
+    "title": "구독 갱신 알림",
+    "category": "관계 유지",
+    "summary": "갱신일 일주일 전에 결제 일정을 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "date_attribute",
+        "date_attribute": {
+          "key": "renewal_date",
+          "offset_days": -7,
+          "at": "10:00",
+          "recurrence": "once"
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "TRANSACTIONAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "weekly",
+    "title": "주간 뉴스레터",
+    "category": "관계 유지",
+    "summary": "선택한 세그먼트에 매주 월요일 오전 10시 광고 메일을 준비해요.",
+    "definition": {
+      "trigger": {
+        "kind": "schedule",
+        "schedule": {
+          "segment_id": "",
+          "cadence": "weekly",
+          "weekdays": [
+            1
+          ],
+          "at": "10:00",
+          "max_audience": 1000
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "churn-return",
+    "title": "휴면 고객 복귀",
+    "category": "관계 유지",
+    "summary": "세그먼트 진입 후 7일간 로그인하지 않으면 복귀 혜택을 안내해요.",
+    "definition": {
+      "trigger": {
+        "kind": "segment_entry",
+        "segment_entry": {
+          "segment_id": "",
+          "interval_minutes": 60
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "wait_event",
+          "wait_event": {
+            "event_name": "login_completed",
+            "timeout_seconds": 604800,
+            "on_event": "step_2",
+            "on_timeout": "step_3"
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "stop"
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "click",
+    "title": "링크 클릭 고객 분류",
+    "category": "참여 분석",
+    "summary": "메일 링크를 누른 고객에게 태그를 붙여 후속 분석에 활용해요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "email_clicked"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "update_profile",
+          "update_profile": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "ab",
+    "title": "금요일 메일 A/B 비교",
+    "category": "참여 분석",
+    "summary": "매주 금요일 선택한 고객을 반으로 나눠 두 가지 광고 메일을 비교해요.",
+    "definition": {
+      "trigger": {
+        "kind": "schedule",
+        "schedule": {
+          "segment_id": "",
+          "cadence": "weekly",
+          "weekdays": [
+            5
+          ],
+          "at": "10:00",
+          "max_audience": 1000
+        }
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "split",
+          "split": {
+            "branches": [
+              {
+                "percent": 50,
+                "next": "step_2"
+              },
+              {
+                "percent": 50,
+                "next": "step_3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        },
+        {
+          "id": "step_3",
+          "kind": "send",
+          "send": {
+            "channel": "EMAIL",
+            "sender_id": "",
+            "recipient": "profile_email",
+            "classification": "ADVERTISEMENT"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "qualified",
+    "title": "관심 고객 담당자 알림",
+    "category": "참여 분석",
+    "summary": "견적 요청에 연락처가 연결된 경우에만 담당 시스템에 알려요.",
+    "definition": {
+      "trigger": {
+        "kind": "event",
+        "event_name": "quote_requested"
+      },
+      "start": "step_1",
+      "nodes": [
+        {
+          "id": "step_1",
+          "kind": "condition",
+          "condition": {
+            "field": "profile.has_contact",
+            "op": "eq",
+            "value": true,
+            "then": "step_2",
+            "else": "step_3"
+          }
+        },
+        {
+          "id": "step_2",
+          "kind": "webhook",
+          "webhook": {
+            "endpoint_id": ""
+          }
+        },
+        {
+          "id": "step_3",
+          "kind": "stop"
+        }
+      ]
+    }
+  }
+]
