@@ -7,6 +7,7 @@ import { registerMemberMessagingTools } from "./member-messaging-tools.js";
 import { registerMemberAccountTools } from "./member-account-tools.js";
 import { registerMemberCatalogTools } from "./member-catalog-tools.js";
 import { registerMemberInboxTools } from "./member-inbox-tools.js";
+import { registerMemberCustomerInboxTools } from "./member-customer-inbox-tools.js";
 import { registerMemberDirectoryTools } from "./member-directory-tools.js";
 import { registerMemberRechargeTools } from "./member-recharge-tools.js";
 import { registerMemberProofTools } from "./member-proof-tools.js";
@@ -25,6 +26,7 @@ import { registerMemberSenderLimitTools } from "./member-sender-limit-tools.js";
 import { registerMemberBrandSendTools } from "./member-brand-send-tools.js";
 import { registerMemberCrmTools } from "./member-crm-tools.js";
 import { registerMemberCrmGrowthTools } from "./member-crm-growth-tools.js";
+import { registerMemberCrmInsightsTools } from "./member-crm-insights-tools.js";
 import { registerMemberAutomationTools } from "./member-automation-tools.js";
 import { registerMemberCrmWriteTools } from "./member-crm-write-tools.js";
 import { registerMemberAutomationWriteTools } from "./member-automation-write-tools.js";
@@ -45,6 +47,7 @@ const groups = [
   registerMemberAccountTools,
   registerMemberCatalogTools,
   registerMemberInboxTools,
+  registerMemberCustomerInboxTools,
   registerMemberDirectoryTools,
   registerMemberRechargeTools,
   registerMemberProofTools,
@@ -62,6 +65,7 @@ const groups = [
   registerMemberSenderLimitTools,
   registerMemberBrandSendTools,
   registerMemberCrmTools,
+  registerMemberCrmInsightsTools,
   registerMemberCrmGrowthTools,
   registerMemberEditorTools,
   registerMemberAutomationTools,

@@ -29,7 +29,7 @@ import { withProjections } from "./tool-projections.js";
 type Environment = Record<string, string | undefined>;
 export function createServer(env: Environment = process.env): McpServer {
   // Customer tool results leave only through their declared allowlist (tool-projections.ts).
-  const server = withProjections(new McpServer({ name: "msgmcp-local", title: "메시지오(Messagio) MCP", version: "0.2.0" }));
+  const server = withProjections(new McpServer({ name: "msgmcp-local", title: "메시지오(Messagio) MCP", version: "0.3.0" }));
   const enabled = env.MSGMCP_MCP_NETWORK_ENABLED === "true";
   const sendEnabled = env.MSGMCP_MCP_SEND_ENABLED === "true";
   const managementEnabled = env.MSGMCP_MCP_MANAGEMENT_ENABLED === "true";
