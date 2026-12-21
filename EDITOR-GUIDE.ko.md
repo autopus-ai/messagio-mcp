@@ -1,4 +1,4 @@
-# 메시지오 MCP 0.2.0 · 초안으로 시작하기
+# 메시지오 MCP 0.3.0 · 초안으로 시작하기
 
 ## 연결
 
@@ -7,7 +7,7 @@
 로컬 패키지를 받았다면 Node.js 22.13 이상에서 두 파일을 같은 폴더에 두고 다음 명령을 실행하세요.
 
 ```sh
-npm install --ignore-scripts ./messagio-sdk-0.1.0.tgz ./messagio-mcp-0.2.0.tgz
+npm install --ignore-scripts ./messagio-sdk-0.2.0.tgz ./messagio-mcp-0.3.0.tgz
 ```
 
 MCP 호스트의 실행 명령은 `node`, 인수는 설치한 폴더 아래 `node_modules/@messagio/mcp/dist/stdio.js`의 절대 경로입니다. 환경 변수는 호스트의 비밀 설정에 넣으세요. 채팅이나 초안에 인증 정보를 붙여 넣지 마세요.
