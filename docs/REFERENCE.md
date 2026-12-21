@@ -107,7 +107,7 @@ ingest, webhooks) are the stable public surface.
 
 ## Tools
 
-The server registers **215 tools**: 136 read-only and 79 mutating.
+The server registers **225 tools**: 146 read-only and 79 mutating.
 
 | Group | Credential | Tools | Read-only | Mutating | Mutations also need |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -115,7 +115,7 @@ The server registers **215 tools**: 136 read-only and 79 mutating.
 | Message reporting | customer API key | 6 | 6 | 0 | - |
 | Exports | customer API key | 2 | 2 | 0 | - |
 | Sender, suppression and quote management | customer API key | 6 | 2 | 4 | `MSGMCP_MCP_MANAGEMENT_ENABLED` |
-| Member workspace | member session | 190 | 118 | 72 | `MSGMCP_MCP_MANAGEMENT_ENABLED` |
+| Member workspace | member session | 200 | 128 | 72 | `MSGMCP_MCP_MANAGEMENT_ENABLED` |
 
 ### Messages, media, wallet and pricing (11)
 
@@ -162,7 +162,7 @@ The server registers **215 tools**: 136 read-only and 79 mutating.
 | `release_suppression` | mutating, destructive |
 | `create_quote` | mutating |
 
-### Member workspace (190)
+### Member workspace (200)
 
 | Tool | Effect |
 | --- | --- |
@@ -255,6 +255,10 @@ The server registers **215 tools**: 136 read-only and 79 mutating.
 | `get_support_inquiry` | read |
 | `create_support_inquiry` | mutating |
 | `update_support_inquiry` | mutating |
+| `get_customer_inbox_metrics` | read |
+| `list_customer_inbox_tickets` | read |
+| `get_customer_inbox_ticket` | read |
+| `preview_customer_inbox_draft` | read |
 | `get_reservation_dashboard` | read |
 | `list_kakao_profiles` | read |
 | `get_kakao_profile` | read |
@@ -336,6 +340,12 @@ The server registers **215 tools**: 136 read-only and 79 mutating.
 | `crm_get_profile` | read |
 | `crm_list_attributes` | read |
 | `crm_get_usage` | read |
+| `crm_get_growth_summary` | read |
+| `crm_get_event_paths` | read |
+| `crm_get_behavior_report` | read |
+| `crm_get_repurchase_cohort` | read |
+| `crm_get_segment_size_history` | read |
+| `crm_list_segment_size_changes` | read |
 | `crm_get_profile_score` | read |
 | `crm_list_form_submissions` | read |
 | `crm_get_campaign_metrics` | read |
